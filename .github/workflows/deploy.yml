@@ -38,8 +38,10 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
-      - name: Print exact OIDC sub claim..
-        run: echo "repo:${{ github.repository }}:ref:${{ github.ref }}"
+      - name: Decode actual GitHub OIDC token sub
+        run: |
+          TOKEN=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          echo "$TOKEN" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null | jq -r .sub
 
       - name: Log in to AWS (no stored keys!)
         uses: aws-actions/configure-aws-credentials@v4
