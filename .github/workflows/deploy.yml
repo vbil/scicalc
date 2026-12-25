@@ -38,6 +38,9 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
+      - name: Print exact OIDC sub claim
+        run: echo "repo:${{ github.repository }}:ref:${{ github.ref }}"
+
       - name: Log in to AWS (no stored keys!)
         uses: aws-actions/configure-aws-credentials@v4
         with:
