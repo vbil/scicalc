@@ -1,5 +1,5 @@
 # .github/workflows/deploy.yml   (lives in ci-cd/ until Part 11, then moves here)
-# Every push to main: test the backend, then (only if tests pass) deploy everything to AWS..
+# Every push to main: test the backend, then (only if tests pass) deploy everything to AWS.
 name: Test and deploy SciCalc
 
 on:
