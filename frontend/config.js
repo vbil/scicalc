@@ -6,5 +6,5 @@
 //
 // Example: API_URL: "https://abc123xyz.execute-api.ap-south-1.amazonaws.com"
 window.APP_CONFIG = {
-  API_URL: "https://ot8xu2ju1k.execute-api.us-east-1.amazonaws.com"
+  API_URL: "https://rgponm9uea.execute-api.us-east-1.amazonaws.com"
 };
